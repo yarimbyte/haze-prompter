@@ -84,7 +84,7 @@ public final class PrompterService extends Service {
             if (window == null) return;
             switch (take.now(video(now))) {
                 case STARTED:
-                    if (!playing) play();
+                    play();
                     break;
                 case ENDED:
                     if (playing) pause();
@@ -222,6 +222,8 @@ public final class PrompterService extends Service {
     }
 
     private void play() {
+        // The recording can start it while a finger is still on the button.
+        if (playing) return;
         if (text.atEnd()) text.toStart();
         playing = true;
         window.setKeepScreenOn(true);
