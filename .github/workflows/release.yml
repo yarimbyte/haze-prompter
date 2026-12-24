@@ -1,4 +1,4 @@
-# A push to main with a new VERSION becomes the tag v<version> and a GitHub release with its CHANGELOG notes, the app and the library.
+# A push to main with a new VERSION becomes the tag v<version> and a GitHub release with its CHANGELOG notes and the app.
 name: release
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
           sh .github/scripts/release-notes.sh > "$RUNNER_TEMP/notes.md"
           echo "new=$version" >> "$GITHUB_OUTPUT"
       - if: steps.version.outputs.new
-        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew testDebugUnitTest :haze-prompter:assembleRelease
+        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew testDebugUnitTest
       - name: Build and sign the app
         if: steps.version.outputs.new
         env:
@@ -44,5 +44,4 @@ jobs:
           VERSION: ${{ steps.version.outputs.new }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/haze-prompter-$VERSION.apk"
-          cp haze-prompter/build/outputs/aar/haze-prompter-release.aar "$RUNNER_TEMP/haze-prompter-$VERSION.aar"
-          gh release create "v$VERSION" "$RUNNER_TEMP/haze-prompter-$VERSION.apk" "$RUNNER_TEMP/haze-prompter-$VERSION.aar" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" "$RUNNER_TEMP/haze-prompter-$VERSION.apk" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"

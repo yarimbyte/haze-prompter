@@ -43,49 +43,18 @@ If something stands in the way, see [When a step does not work](docs/install.md)
 - **Deleting the app deletes the texts.** They are not in the cloud backup either.
 - **Updates do not come by themselves.** Install the new file over the old app; the texts stay.
 
-## In your own app
+## The code
 
-The window is a library without dependencies. In `settings.gradle`, add the `ivy` part:
+Java and the Android SDK, no other dependency. To build the app yourself you need a JDK from 17 to 24 and the Android SDK:
 
-```groovy
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-        ivy {
-            url 'https://github.com/yarimbyte/haze-prompter/releases/download'
-            patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
-            metadataSources { artifact() }
-            content { includeModule 'io.github.yarimbyte', 'haze-prompter' }
-        }
-    }
-}
+```sh
+./gradlew :app:assembleDebug
 ```
 
-In your app's `build.gradle`:
+The file is `app/build/outputs/apk/debug/app-debug.apk`; it installs beside the released app.
 
-```groovy
-dependencies {
-    implementation 'io.github.yarimbyte:haze-prompter:0.1.0@aar'
-}
-```
-
-Then, from an activity that is on the screen:
-
-```java
-import io.github.yarimbyte.prompter.Prompter;
-import io.github.yarimbyte.prompter.Script;
-
-if (!Prompter.allowed(this)) {
-    Prompter.askPermission(this);
-} else {
-    Prompter.show(this, new Script(text));
-    Prompter.openCamera(this);
-}
-```
-
-[app](app) is a complete example. The library's manifest brings the permissions and the service it needs. A
-text without a single word is refused with an `IllegalArgumentException`; `Script.words()` tells beforehand.
+[haze-prompter](haze-prompter) holds the window and the moving text, [app](app) the texts and the screens. To have the window in
+your own app, copy the `haze-prompter` folder into your project; `Prompter.java` shows how it is called.
 
 ## Taking part
 

@@ -44,49 +44,18 @@ Takıldığınız yer olursa [Bir adım olmazsa](install.tr.md) sayfasına bakı
 - **Uygulamayı silmek metinleri de siler.** Bulut yedeğinde de yokturlar.
 - **Güncelleme kendiliğinden gelmez.** Yeni dosyayı eskisinin üstüne yükleyin; metinler kalır.
 
-## Kendi uygulamanızda
+## Kod
 
-Pencere, başka bir şeye bağlı olmayan bir kütüphanedir. `settings.gradle` dosyasına `ivy` bölümünü ekleyin:
+Java ve Android SDK, başka bağımlılık yok. Uygulamayı kendiniz derlemek için 17 ile 24 arası bir JDK ve Android SDK gerekir:
 
-```groovy
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-        ivy {
-            url 'https://github.com/yarimbyte/haze-prompter/releases/download'
-            patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
-            metadataSources { artifact() }
-            content { includeModule 'io.github.yarimbyte', 'haze-prompter' }
-        }
-    }
-}
+```sh
+./gradlew :app:assembleDebug
 ```
 
-Uygulamanızın `build.gradle` dosyasına:
+Dosya `app/build/outputs/apk/debug/app-debug.apk` olur; yayındaki uygulamanın yanına ayrı yüklenir.
 
-```groovy
-dependencies {
-    implementation 'io.github.yarimbyte:haze-prompter:0.1.0@aar'
-}
-```
-
-Sonra ekranda olan bir activity'den:
-
-```java
-import io.github.yarimbyte.prompter.Prompter;
-import io.github.yarimbyte.prompter.Script;
-
-if (!Prompter.allowed(this)) {
-    Prompter.askPermission(this);
-} else {
-    Prompter.show(this, new Script(text));
-    Prompter.openCamera(this);
-}
-```
-
-[app](../app) bütün bir örnektir. Gereken izinler ve servis kütüphanenin manifestiyle gelir. İçinde tek
-kelime olmayan metin `IllegalArgumentException` ile geri çevrilir; `Script.words()` bunu önceden söyler.
+Pencere ve kayan yazı [haze-prompter](../haze-prompter) klasöründe, metinler ve ekranlar [app](../app) klasöründedir. Pencereyi
+kendi uygulamanızda kullanmak için `haze-prompter` klasörünü projenize kopyalayın; nasıl çağrıldığını `Prompter.java` gösterir.
 
 ## Katılmak
 
