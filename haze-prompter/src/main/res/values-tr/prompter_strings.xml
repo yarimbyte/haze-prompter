@@ -11,6 +11,7 @@
     <string name="prompter_faster">Hızlandır</string>
     <string name="prompter_smaller">Yazıyı küçült</string>
     <string name="prompter_larger">Yazıyı büyüt</string>
+    <string name="prompter_start">Başlat</string>
     <string name="prompter_restart">Başa dön</string>
     <string name="prompter_move">Tut, taşı</string>
     <string name="prompter_resize">Boyutlandır</string>

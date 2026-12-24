@@ -31,7 +31,7 @@ Takıldığınız yer olursa [Bir adım olmazsa](install.tr.md) sayfasına bakı
    sayfasında Prompter'ı açıp geri dönün.
 3. Kamera, üstünde yazınızla açılır. Yazıyı **Tut, taşı** ile merceğin yanına koyun;
    boyutlandırmak için istediğiniz köşesinden çekin.
-4. Kamerada kaydı başlatın, sonra yazıya dokunun. 3, 2, 1 sayar ve kaymaya başlar.
+4. Kamerada kaydı başlatın, sonra **Başlat**'a dokunun. 3, 2, 1 sayar ve yazı kaymaya başlar.
 5. Durdurmak için yazıya dokunun. Düğmeler geri gelir: hız, yazı boyutu, başa dönme ve kapatmak için ✕.
 
 **Uzun bir çekimden önce ilk videonuzu bir kez izleyin** ve telefonunuzda yazının videoya girmediğini görün.

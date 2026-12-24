@@ -11,6 +11,7 @@
     <string name="prompter_faster">Faster</string>
     <string name="prompter_smaller">Smaller text</string>
     <string name="prompter_larger">Larger text</string>
+    <string name="prompter_start">Start</string>
     <string name="prompter_restart">Back to the start</string>
     <string name="prompter_move">Hold to move</string>
     <string name="prompter_resize">Resize</string>

@@ -31,7 +31,7 @@ If something stands in the way, see [When a step does not work](docs/install.md)
    other apps**), and go back.
 3. The camera opens with your text over it. Put the text beside the lens with **Hold to move**; pull any
    corner to resize it.
-4. Start recording in the camera, then tap the text. It counts 3, 2, 1 and starts moving.
+4. Start recording in the camera, then tap **Start**. It counts 3, 2, 1 and the text starts moving.
 5. Tap the text to stop. The buttons come back: speed, text size, back to the start, and ✕ to close.
 
 **Watch your first video once before a long one**, to see that the text is not in it on your phone.

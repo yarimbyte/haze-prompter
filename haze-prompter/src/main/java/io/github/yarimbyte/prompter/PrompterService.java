@@ -45,7 +45,7 @@ public final class PrompterService extends Service {
     private static final String ACTION_CLOSE = "io.github.yarimbyte.prompter.CLOSE";
     private static final int COUNTDOWN = 3;
     private static final int MIN_WIDTH_DP = 264;
-    private static final int MIN_HEIGHT_DP = 144;
+    private static final int MIN_HEIGHT_DP = 200;
 
     /** The script to show, handed over in the process: an intent would copy the text into the system. */
     private static Script next;
@@ -170,6 +170,7 @@ public final class PrompterService extends Service {
                 pause();
             }
         });
+        window.findViewById(R.id.prompter_start).setOnClickListener(v -> play());
         window.findViewById(R.id.prompter_close).setOnClickListener(v -> stopSelf());
         window.findViewById(R.id.prompter_restart).setOnClickListener(v -> text.toStart());
         window.findViewById(R.id.prompter_slower).setOnClickListener(v -> changeSpeed(-ScrollPlan.SPEED_STEP));
