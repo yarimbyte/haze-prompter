@@ -1,0 +1,48 @@
+# A push to main with a new VERSION becomes the tag v<version> and a GitHub release with its CHANGELOG notes, the app and the library.
+name: release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        run: |
+          version=$(cat VERSION)
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          sh .github/scripts/release-notes.sh > "$RUNNER_TEMP/notes.md"
+          echo "new=$version" >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.new
+        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew testDebugUnitTest :haze-prompter:assembleRelease
+      - name: Build and sign the app
+        if: steps.version.outputs.new
+        env:
+          PROMPTER_KEY: ${{ secrets.PROMPTER_KEY }}
+          PROMPTER_KEY_PASSWORD: ${{ secrets.PROMPTER_KEY_PASSWORD }}
+          PROMPTER_KEY_FILE: ${{ runner.temp }}/prompter.p12
+        run: |
+          [ -n "$PROMPTER_KEY" ] && [ -n "$PROMPTER_KEY_PASSWORD" ] || { echo "::error::The signing key is missing from the repository's settings."; exit 1; }
+          trap 'rm -f "$PROMPTER_KEY_FILE"' EXIT
+          printf %s "$PROMPTER_KEY" | base64 -d > "$PROMPTER_KEY_FILE"
+          JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon :app:assembleRelease
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$signer" verify --print-certs app/build/outputs/apk/release/app-release.apk
+      - if: steps.version.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.new }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/haze-prompter-$VERSION.apk"
+          cp haze-prompter/build/outputs/aar/haze-prompter-release.aar "$RUNNER_TEMP/haze-prompter-$VERSION.aar"
+          gh release create "v$VERSION" "$RUNNER_TEMP/haze-prompter-$VERSION.apk" "$RUNNER_TEMP/haze-prompter-$VERSION.aar" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"

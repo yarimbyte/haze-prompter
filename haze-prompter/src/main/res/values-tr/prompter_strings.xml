@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prompter_title">Prompter</string>
+    <string name="prompter_refused">Yazı kameranın üstünde gösterilemedi. İzin açık mı?</string>
+    <string name="prompter_seconds">%1$d sn</string>
+    <string name="prompter_minutes">%1$d dk %2$d sn</string>
+    <string name="prompter_speed">%1$d kelime/dk\n%2$s</string>
+    <string name="prompter_open">Prompter açık</string>
+    <string name="prompter_close">Kapat</string>
+    <string name="prompter_slower">Yavaşlat</string>
+    <string name="prompter_faster">Hızlandır</string>
+    <string name="prompter_smaller">Yazıyı küçült</string>
+    <string name="prompter_larger">Yazıyı büyüt</string>
+    <string name="prompter_restart">Başa dön</string>
+    <string name="prompter_move">Tut, taşı</string>
+    <string name="prompter_resize">Boyutlandır</string>
+</resources>

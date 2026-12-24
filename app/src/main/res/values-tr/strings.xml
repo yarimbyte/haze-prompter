@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty">Henüz metin yok. \u201cYeni metin\u201d ile yazın ya da yapıştırın, veya başka bir uygulamadan \u201cPaylaş\u201d ile gönderin.\n\nMetne dokununca kamera açılır, yazı üstünde kayar. Videoya girmez.</string>
+    <string name="add">Yeni metin</string>
+    <string name="edit">Düzenle</string>
+    <string name="title_hint">Başlık</string>
+    <string name="body_hint">Söyleyecekleriniz</string>
+    <string name="delete">Sil</string>
+    <string name="delete_ask">Bu metin silinsin mi? Geri getirilemez.</string>
+    <string name="start">Kamerayı aç</string>
+    <string name="no_words">Bu metinde okunacak bir şey yok.</string>
+    <string name="no_camera">Kamera uygulaması bulunamadı. Siz açın, yazı üstünde kalır.</string>
+    <string name="shared_empty">Bu paylaşımda metin yok. Metni kopyalayıp buraya yapıştırın.</string>
+    <string name="not_saved">Metin kaydedilemedi. Telefonun belleği dolu mu?</string>
+    <string name="permission_title">Yazıyı kameranın üstünde göster</string>
+    <string name="permission_text">Telefonunuz bunu bir kez sorar. Sonraki sayfada Prompter\u2019ı bulup açın, sonra geri dönün.</string>
+    <string name="permission_restricted">Telefonunuz bunu bir kez sorar. Sonraki sayfada Prompter\u2019ı bulup açın, sonra geri dönün.\n\nDüğme soluksa ya da Android bunun kısıtlı bir ayar olduğunu söylerse: buraya dönün, \u201cUygulama bilgisi\u201dni açın, sağ üstteki üç noktaya dokunup \u201cKısıtlı ayarlara izin ver\u201di seçin. Sonra yeniden deneyin.</string>
+    <string name="permission_open">Sayfayı aç</string>
+    <string name="permission_app_info">Uygulama bilgisi</string>
+    <string name="permission_missing">Telefonunuzda bu iznin sayfası yok.</string>
+</resources>

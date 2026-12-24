@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Prompter</string>
+    <string name="empty">No texts yet. Write or paste one with \u201cNew text\u201d, or send it here with \u201cShare\u201d from another app.\n\nTap a text and the camera opens with the words over it. They are not in the video.</string>
+    <string name="add">New text</string>
+    <string name="edit">Edit</string>
+    <string name="title_hint">Title</string>
+    <string name="body_hint">What you will say</string>
+    <string name="delete">Delete</string>
+    <string name="delete_ask">Delete this text? It cannot be brought back.</string>
+    <string name="start">Open camera</string>
+    <string name="no_words">There is nothing to read in this text.</string>
+    <string name="no_camera">No camera app was found. Open one yourself; the text stays on top.</string>
+    <string name="shared_empty">This share has no text in it. Copy the text and paste it here.</string>
+    <string name="not_saved">The text could not be saved. Is the phone\u2019s storage full?</string>
+    <string name="permission_title">Show the text over the camera</string>
+    <string name="permission_text">Your phone asks for this once. On the next page find Prompter and turn it on, then come back.</string>
+    <string name="permission_restricted">Your phone asks for this once. On the next page find Prompter and turn it on, then come back.\n\nIf the switch is grey or Android calls it a restricted setting: come back here, open \u201cApp info\u201d, tap the three dots at the top right and choose \u201cAllow restricted settings\u201d. Then try again.</string>
+    <string name="permission_open">Open the page</string>
+    <string name="permission_app_info">App info</string>
+    <string name="permission_missing">Your phone has no page for this permission.</string>
+</resources>

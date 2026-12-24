@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+def appVersion = rootProject.file('VERSION').text.trim()
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+android {
+    namespace 'io.github.yarimbyte.prompter.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.yarimbyte.prompter.app'
+        minSdk 26
+        targetSdk 36
+        versionCode major * 10000 + minor * 100 + patch
+        versionName appVersion
+    }
+    // Android updates an app only with the key it was first signed with. The key is not in the repository; without it
+    // the release build comes out unsigned.
+    def keyFile = System.getenv('PROMPTER_KEY_FILE')
+    signingConfigs {
+        if (keyFile) {
+            published {
+                storeFile file(keyFile)
+                storePassword System.getenv('PROMPTER_KEY_PASSWORD')
+                keyAlias 'prompter'
+                keyPassword System.getenv('PROMPTER_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        // Installs beside the published app instead of over it.
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            if (keyFile) signingConfig signingConfigs.published
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':haze-prompter')
+    testImplementation 'junit:junit:4.13.2'
+    // Android has org.json; the tests run without Android.
+    testImplementation 'org.json:json:20250517'
+}

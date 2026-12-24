@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prompter_title">Prompter</string>
+    <string name="prompter_refused">The text could not be shown over the camera. Is the permission on?</string>
+    <string name="prompter_seconds">%1$d s</string>
+    <string name="prompter_minutes">%1$d min %2$d s</string>
+    <string name="prompter_speed">%1$d words/min\n%2$s</string>
+    <string name="prompter_open">The prompter is open</string>
+    <string name="prompter_close">Close</string>
+    <string name="prompter_slower">Slower</string>
+    <string name="prompter_faster">Faster</string>
+    <string name="prompter_smaller">Smaller text</string>
+    <string name="prompter_larger">Larger text</string>
+    <string name="prompter_restart">Back to the start</string>
+    <string name="prompter_move">Hold to move</string>
+    <string name="prompter_resize">Resize</string>
+    <string name="prompter_minus" translatable="false">−</string>
+    <string name="prompter_plus" translatable="false">+</string>
+    <string name="prompter_text_minus" translatable="false">A−</string>
+    <string name="prompter_text_plus" translatable="false">A+</string>
+    <string name="prompter_close_mark" translatable="false">✕</string>
+    <string name="prompter_restart_mark" translatable="false">↺</string>
+    <string name="prompter_resize_mark" translatable="false">⤡</string>
+</resources>

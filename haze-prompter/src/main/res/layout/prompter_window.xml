@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The script on top, beside the camera, with nothing behind it; the edge and the controls show only while it stands still. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/prompter_window_edge">
+
+    <io.github.yarimbyte.prompter.ScriptView
+        android:id="@+id/prompter_text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fadingEdgeLength="18dp"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp" />
+
+    <TextView
+        android:id="@+id/prompter_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:shadowColor="#FF000000"
+        android:shadowRadius="16"
+        android:textColor="@color/prompter_ice"
+        android:textSize="72sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/prompter_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/prompter_controls_bg"
+        android:clickable="true"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/prompter_slower"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_slower"
+                android:text="@string/prompter_minus" />
+            <TextView
+                android:id="@+id/prompter_speed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:maxLines="2"
+                android:textColor="@color/prompter_text"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/prompter_faster"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_faster"
+                android:text="@string/prompter_plus" />
+            <TextView
+                android:id="@+id/prompter_smaller"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_smaller"
+                android:text="@string/prompter_text_minus" />
+            <TextView
+                android:id="@+id/prompter_larger"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_larger"
+                android:text="@string/prompter_text_plus" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/prompter_close"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_close"
+                android:text="@string/prompter_close_mark" />
+            <TextView
+                android:id="@+id/prompter_restart"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_restart"
+                android:text="@string/prompter_restart_mark"
+                android:textSize="28sp" />
+            <TextView
+                android:id="@+id/prompter_move"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/prompter_move"
+                android:textColor="@color/prompter_muted"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/prompter_resize"
+                style="@style/PrompterButton"
+                android:contentDescription="@string/prompter_resize"
+                android:text="@string/prompter_resize_mark"
+                android:textSize="28sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

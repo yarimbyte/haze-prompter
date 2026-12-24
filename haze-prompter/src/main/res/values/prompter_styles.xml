@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PrompterWindow" parent="android:Theme.DeviceDefault.NoActionBar" />
+
+    <style name="PrompterButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/prompter_ice</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

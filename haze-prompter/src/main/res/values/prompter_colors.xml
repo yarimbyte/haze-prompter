@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="prompter_text">#E6F1F9</color>
+    <color name="prompter_muted">#9DB4C6</color>
+    <color name="prompter_ice">#A8DAF5</color>
+    <color name="prompter_box_line">#4DA8DAF5</color>
+    <color name="prompter_night">#050B13</color>
+</resources>
