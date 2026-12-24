@@ -10,9 +10,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fadingEdgeLength="18dp"
-        android:paddingStart="16dp"
+        android:paddingStart="5dp"
         android:paddingTop="8dp"
-        android:paddingEnd="16dp" />
+        android:paddingEnd="5dp" />
 
     <TextView
         android:id="@+id/prompter_countdown"

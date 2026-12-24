@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.text.LineBreaker;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -147,6 +148,8 @@ public final class ScriptView extends View {
         layout = StaticLayout.Builder.obtain(text, 0, text.length(), paint, width)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
             .setLineSpacing(0, 1.25f)
+            // Every line reaches both edges, so the eyes find its ends at the same place.
+            .setJustificationMode(LineBreaker.JUSTIFICATION_MODE_INTER_WORD)
             .build();
         offset = ScrollPlan.clamp(layout.getLineTop(layout.getLineForOffset(anchor)), end());
         invalidate();
