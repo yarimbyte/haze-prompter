@@ -18,4 +18,5 @@
     <string name="permission_open">Sayfayı aç</string>
     <string name="permission_app_info">Uygulama bilgisi</string>
     <string name="permission_missing">Telefonunuzda bu iznin sayfası yok.</string>
+    <string name="broken">Kayıtlı metinleriniz okunamadı. Eski dosya kenara ayrıldı.</string>
 </resources>

@@ -8,7 +8,7 @@
 
 `main` is what people install, so it only takes `develop`, at a release. Nobody pushes to either branch directly.
 
-A release: a pull request to `develop` sets `VERSION`, the version in the `build.gradle` lines of both READMEs, and turns
+A release: a pull request to `develop` sets `VERSION`, the version in the `implementation` line of both READMEs, and turns
 "Unreleased" in `CHANGELOG.md` into that version. Then a pull request takes `develop` into `main` with a merge commit.
 The tag `v<version>` and the GitHub release, with the signed app, are made from that commit automatically.
 

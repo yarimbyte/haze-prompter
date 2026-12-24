@@ -28,8 +28,9 @@ public final class MainActivity extends Activity {
     private TextStore store;
     /** The text to start as soon as this screen is in front and the permission is there. */
     private String waiting;
-    /** The permission was explained for {@link #waiting}; coming back without it means "not now". */
+    /** The user went to the phone's settings for {@link #waiting}; coming back without the permission means "not now". */
     private boolean asked;
+    private AlertDialog explanation;
 
     /** The intent that shows this screen and starts a text on it. */
     static Intent start(Context context, String id) {
@@ -48,7 +49,9 @@ public final class MainActivity extends Activity {
         list.setEmptyView(findViewById(R.id.empty));
         findViewById(R.id.add).setOnClickListener(v -> startActivity(EditActivity.edit(this, null)));
         if (saved == null) {
-            waiting = getIntent().getStringExtra(START);
+            // Opened again from the recent apps, the phone repeats the old intent; the camera must not open by itself.
+            boolean repeated = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+            waiting = repeated ? null : getIntent().getStringExtra(START);
         } else {
             waiting = saved.getString(WAITING);
             asked = saved.getBoolean(ASKED);
@@ -84,9 +87,17 @@ public final class MainActivity extends Activity {
         else begin(waiting);
     }
 
+    @Override
+    protected void onDestroy() {
+        if (explanation != null) explanation.dismiss();
+        super.onDestroy();
+    }
+
     private void begin(String id) {
         Texts.Text text = store.read().find(id);
         waiting = null;
+        asked = false;
+        if (explanation != null) explanation.dismiss();
         if (text == null) return;
         Script script = new Script(text.body);
         if (script.words() == 0) {
@@ -96,7 +107,6 @@ public final class MainActivity extends Activity {
             if (!Prompter.openCamera(this)) say(R.string.no_camera);
         } else {
             waiting = id;
-            asked = true;
             explain();
         }
     }
@@ -107,15 +117,18 @@ public final class MainActivity extends Activity {
             .setTitle(R.string.permission_title)
             .setMessage(Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM ? R.string.permission_restricted : R.string.permission_text)
             .setPositiveButton(R.string.permission_open, (d, which) -> {
+                asked = true;
                 if (!Prompter.askPermission(this)) say(R.string.permission_missing);
             })
             .setOnCancelListener(d -> waiting = null);
         // Android 15 keeps the switch grey for an app that came from outside a store, until this page allows it.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            dialog.setNeutralButton(R.string.permission_app_info, (d, which) ->
-                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))));
+            dialog.setNeutralButton(R.string.permission_app_info, (d, which) -> {
+                asked = true;
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
+            });
         }
-        dialog.show();
+        explanation = dialog.show();
     }
 
     private void say(int text) {

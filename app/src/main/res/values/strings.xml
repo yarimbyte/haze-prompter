@@ -19,4 +19,5 @@
     <string name="permission_open">Open the page</string>
     <string name="permission_app_info">App info</string>
     <string name="permission_missing">Your phone has no page for this permission.</string>
+    <string name="broken">Your kept texts could not be read. The old file was set aside.</string>
 </resources>

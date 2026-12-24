@@ -46,18 +46,26 @@ Takıldığınız yer olursa [Bir adım olmazsa](install.tr.md) sayfasına bakı
 
 ## Kendi uygulamanızda
 
-Pencere, başka bir şeye bağlı olmayan bir kütüphanedir. Uygulamanızın `build.gradle` dosyasına:
+Pencere, başka bir şeye bağlı olmayan bir kütüphanedir. `settings.gradle` dosyasına `ivy` bölümünü ekleyin:
 
 ```groovy
-repositories {
-    ivy {
-        url 'https://github.com/yarimbyte/haze-prompter/releases/download'
-        patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
-        metadataSources { artifact() }
-        content { includeModule 'io.github.yarimbyte', 'haze-prompter' }
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        ivy {
+            url 'https://github.com/yarimbyte/haze-prompter/releases/download'
+            patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
+            metadataSources { artifact() }
+            content { includeModule 'io.github.yarimbyte', 'haze-prompter' }
+        }
     }
 }
+```
 
+Uygulamanızın `build.gradle` dosyasına:
+
+```groovy
 dependencies {
     implementation 'io.github.yarimbyte:haze-prompter:0.1.0@aar'
 }
@@ -66,6 +74,9 @@ dependencies {
 Sonra ekranda olan bir activity'den:
 
 ```java
+import io.github.yarimbyte.prompter.Prompter;
+import io.github.yarimbyte.prompter.Script;
+
 if (!Prompter.allowed(this)) {
     Prompter.askPermission(this);
 } else {
@@ -74,7 +85,8 @@ if (!Prompter.allowed(this)) {
 }
 ```
 
-[app](../app) bütün bir örnektir. Gereken izinler ve servis kütüphanenin manifestiyle gelir.
+[app](../app) bütün bir örnektir. Gereken izinler ve servis kütüphanenin manifestiyle gelir. İçinde tek
+kelime olmayan metin `IllegalArgumentException` ile geri çevrilir; `Script.words()` bunu önceden söyler.
 
 ## Katılmak
 

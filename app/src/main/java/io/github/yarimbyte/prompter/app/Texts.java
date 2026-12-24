@@ -77,7 +77,8 @@ final class Texts {
         return true;
     }
 
-    void remove(String id) {
-        all.remove(find(id));
+    /** @return whether it was there */
+    boolean remove(String id) {
+        return all.remove(find(id));
     }
 }

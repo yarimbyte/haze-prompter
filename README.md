@@ -45,18 +45,26 @@ If something stands in the way, see [When a step does not work](docs/install.md)
 
 ## In your own app
 
-The window is a library without dependencies. In your app's `build.gradle`:
+The window is a library without dependencies. In `settings.gradle`, add the `ivy` part:
 
 ```groovy
-repositories {
-    ivy {
-        url 'https://github.com/yarimbyte/haze-prompter/releases/download'
-        patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
-        metadataSources { artifact() }
-        content { includeModule 'io.github.yarimbyte', 'haze-prompter' }
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        ivy {
+            url 'https://github.com/yarimbyte/haze-prompter/releases/download'
+            patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
+            metadataSources { artifact() }
+            content { includeModule 'io.github.yarimbyte', 'haze-prompter' }
+        }
     }
 }
+```
 
+In your app's `build.gradle`:
+
+```groovy
 dependencies {
     implementation 'io.github.yarimbyte:haze-prompter:0.1.0@aar'
 }
@@ -65,6 +73,9 @@ dependencies {
 Then, from an activity that is on the screen:
 
 ```java
+import io.github.yarimbyte.prompter.Prompter;
+import io.github.yarimbyte.prompter.Script;
+
 if (!Prompter.allowed(this)) {
     Prompter.askPermission(this);
 } else {
@@ -73,7 +84,8 @@ if (!Prompter.allowed(this)) {
 }
 ```
 
-[app](app) is a complete example. The library's manifest brings the permissions and the service it needs.
+[app](app) is a complete example. The library's manifest brings the permissions and the service it needs. A
+text without a single word is refused with an `IllegalArgumentException`; `Script.words()` tells beforehand.
 
 ## Taking part
 

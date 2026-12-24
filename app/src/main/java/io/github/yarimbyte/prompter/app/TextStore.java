@@ -3,6 +3,7 @@ package io.github.yarimbyte.prompter.app;
 import android.content.Context;
 import android.util.AtomicFile;
 import android.util.Log;
+import android.widget.Toast;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -15,9 +16,11 @@ final class TextStore {
 
     private static final String TAG = "Prompter";
 
+    private final Context context;
     private final File file;
 
     TextStore(Context context) {
+        this.context = context;
         file = new File(context.getFilesDir(), "texts.json");
     }
 
@@ -27,9 +30,11 @@ final class TextStore {
         } catch (FileNotFoundException e) {
             return new Texts();
         } catch (IOException | JSONException e) {
-            // The next save would write over it; set aside, it can still be recovered.
-            boolean kept = file.renameTo(new File(file.getPath() + ".broken"));
-            Log.e(TAG, "texts.json could not be read; set aside: " + kept, e);
+            // The next save would write over it; set aside, it can still be recovered. Only the kind of error is
+            // logged: its message can hold the texts.
+            boolean kept = file.renameTo(new File(file.getPath() + ".broken-" + System.currentTimeMillis()));
+            Log.e(TAG, "texts.json could not be read (" + e.getClass().getSimpleName() + "); set aside: " + kept);
+            Toast.makeText(context, R.string.broken, Toast.LENGTH_LONG).show();
             return new Texts();
         }
     }
@@ -46,7 +51,7 @@ final class TextStore {
             return true;
         } catch (IOException | JSONException e) {
             if (out != null) target.failWrite(out);
-            Log.e(TAG, "texts.json could not be written", e);
+            Log.e(TAG, "texts.json could not be written (" + e.getClass().getSimpleName() + ")");
             return false;
         }
     }
