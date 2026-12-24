@@ -13,6 +13,9 @@ import android.graphics.PixelFormat;
 import android.graphics.Point;
 import android.graphics.drawable.Icon;
 import android.hardware.display.DisplayManager;
+import android.media.AudioManager;
+import android.media.AudioRecordingConfiguration;
+import android.media.MediaRecorder;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
@@ -29,6 +32,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.List;
 
 /**
  * The prompter's window: the script over the phone's own camera app, so the video keeps the camera's full
@@ -69,6 +73,29 @@ public final class PrompterService extends Service {
         }
     };
 
+    /**
+     * The script starts and stops with the camera's recording. Android tells every app, without a permission, that some app
+     * records sound and as what; not which app, and nothing of the sound. A camera app records a video as CAMCORDER
+     * (measured with Samsung's), so a video without sound is not noticed.
+     */
+    private final AudioManager.AudioRecordingCallback recordings = new AudioManager.AudioRecordingCallback() {
+        @Override
+        public void onRecordingConfigChanged(List<AudioRecordingConfiguration> now) {
+            if (window == null) return;
+            switch (take.now(video(now))) {
+                case STARTED:
+                    if (!playing) play();
+                    break;
+                case ENDED:
+                    if (playing) pause();
+                    break;
+                default:
+            }
+        }
+    };
+
+    private AudioManager audio;
+    private Take take;
     private WindowManager windows;
     private Display display;
     private PrompterPrefs prefs;
@@ -101,6 +128,9 @@ public final class PrompterService extends Service {
         DisplayManager displays = getSystemService(DisplayManager.class);
         display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         displays.registerDisplayListener(turns, main);
+        audio = getSystemService(AudioManager.class);
+        take = new Take(video(audio.getActiveRecordingConfigurations()));
+        audio.registerAudioRecordingCallback(recordings, main);
         prefs = new PrompterPrefs(this);
         speed = prefs.speed();
         textSp = prefs.textSp();
@@ -125,6 +155,13 @@ public final class PrompterService extends Service {
             stopSelf();
         }
         return START_NOT_STICKY;
+    }
+
+    private static boolean video(List<AudioRecordingConfiguration> recordings) {
+        for (AudioRecordingConfiguration recording : recordings) {
+            if (recording.getClientAudioSource() == MediaRecorder.AudioSource.CAMCORDER) return true;
+        }
+        return false;
     }
 
     private boolean open() {
@@ -383,6 +420,7 @@ public final class PrompterService extends Service {
     @Override
     public void onDestroy() {
         getSystemService(DisplayManager.class).unregisterDisplayListener(turns);
+        audio.unregisterAudioRecordingCallback(recordings);
         pause();
         if (window != null) {
             try {

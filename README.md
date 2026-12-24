@@ -31,15 +31,18 @@ If something stands in the way, see [When a step does not work](docs/install.md)
    other apps**), and go back.
 3. The camera opens with your text over it. Put the text beside the lens with **Hold to move**; pull any
    corner to resize it.
-4. Start recording in the camera, then tap **Start**. It counts 3, 2, 1 and the text starts moving.
-5. Tap the text to stop. The buttons come back: speed, text size, back to the start, and ✕ to close.
+4. Start recording in the camera. The text counts 3, 2, 1 and starts moving; when the recording ends, it stops. **Start** does
+   the same without a recording, to rehearse.
+5. Tap the text to stop it yourself. The buttons come back: speed, text size, back to the start, and ✕ to close.
 
 **Watch your first video once before a long one**, to see that the text is not in it on your phone.
 
 ## Good to know
 
 - **A screen recording does show the text.** Record with the camera app.
-- **It does not listen to you.** The speed is fixed; it does not wait when you pause.
+- **It does not listen to you.** The speed is fixed; it does not wait when you pause. Android only tells it that a video with
+  sound is being recorded.
+- **A video without sound does not start the text**, for example slow motion on some phones. Tap **Start** there.
 - **A camera app may refuse windows over it.** Then the text goes away while that app is open; try another camera app.
 - **Deleting the app deletes the texts.** They are not in the cloud backup either.
 - **Updates do not come by themselves.** Install the new file over the old app; the texts stay.

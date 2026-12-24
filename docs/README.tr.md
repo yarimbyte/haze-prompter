@@ -31,15 +31,17 @@ Takıldığınız yer olursa [Bir adım olmazsa](install.tr.md) sayfasına bakı
    sayfasında Prompter'ı açıp geri dönün.
 3. Kamera, üstünde yazınızla açılır. Yazıyı **Tut, taşı** ile merceğin yanına koyun;
    boyutlandırmak için istediğiniz köşesinden çekin.
-4. Kamerada kaydı başlatın, sonra **Başlat**'a dokunun. 3, 2, 1 sayar ve yazı kaymaya başlar.
-5. Durdurmak için yazıya dokunun. Düğmeler geri gelir: hız, yazı boyutu, başa dönme ve kapatmak için ✕.
+4. Kamerada kaydı başlatın. Yazı 3, 2, 1 sayıp kaymaya başlar, kayıt bitince durur. **Başlat** aynısını kayıt olmadan yapar,
+   prova için.
+5. Kendiniz durdurmak için yazıya dokunun. Düğmeler geri gelir: hız, yazı boyutu, başa dönme ve kapatmak için ✕.
 
 **Uzun bir çekimden önce ilk videonuzu bir kez izleyin** ve telefonunuzda yazının videoya girmediğini görün.
 
 ## Bilmekte yarar var
 
 - **Ekran kaydında yazı görünür.** Videoyu kamera uygulamasıyla çekin.
-- **Sizi dinlemez.** Hız sabittir, siz durunca beklemez.
+- **Sizi dinlemez.** Hız sabittir, siz durunca beklemez. Android ona yalnızca sesli bir video çekildiğini söyler.
+- **Sessiz video yazıyı başlatmaz**, örneğin bazı telefonlarda ağır çekim. Orada **Başlat**'a dokunun.
 - **Kamera uygulaması üstünde pencere istemeyebilir.** O zaman yazı o uygulama açıkken kaybolur; başka bir kamera uygulaması
   deneyin.
 - **Uygulamayı silmek metinleri de siler.** Bulut yedeğinde de yokturlar.
