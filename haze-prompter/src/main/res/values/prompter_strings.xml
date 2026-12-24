@@ -20,5 +20,4 @@
     <string name="prompter_text_plus" translatable="false">A+</string>
     <string name="prompter_close_mark" translatable="false">✕</string>
     <string name="prompter_restart_mark" translatable="false">↺</string>
-    <string name="prompter_resize_mark" translatable="false">⤡</string>
 </resources>

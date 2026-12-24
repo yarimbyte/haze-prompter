@@ -29,7 +29,8 @@ Takıldığınız yer olursa [Bir adım olmazsa](install.tr.md) sayfasına bakı
 1. **Yeni metin**'e dokunun, söyleyeceklerinizi yazın ya da yapıştırın, sonra **Kamerayı aç**'a dokunun.
 2. Telefon ilk seferde bir izin ister: **Üstte görüntülenebilir** (bazı telefonlarda **Diğer uygulamaların üzerinde göster**)
    sayfasında Prompter'ı açıp geri dönün.
-3. Kamera, üstünde yazınızla açılır. Yazıyı **Tut, taşı** ile merceğin yanına koyun; köşedeki işaretle boyutlandırın.
+3. Kamera, üstünde yazınızla açılır. Yazıyı **Tut, taşı** ile merceğin yanına koyun;
+   boyutlandırmak için istediğiniz köşesinden çekin.
 4. Kamerada kaydı başlatın, sonra yazıya dokunun. 3, 2, 1 sayar ve kaymaya başlar.
 5. Durdurmak için yazıya dokunun. Düğmeler geri gelir: hız, yazı boyutu, başa dönme ve kapatmak için ✕.
 

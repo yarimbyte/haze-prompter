@@ -29,7 +29,8 @@ If something stands in the way, see [When a step does not work](docs/install.md)
 1. Tap **New text**, write or paste what you will say, then tap **Open camera**.
 2. The first time, the phone asks for a permission: turn on Prompter under **Appear on top** (on some phones **Display over
    other apps**), and go back.
-3. The camera opens with your text over it. Put the text beside the lens with **Hold to move**; resize it with the corner mark.
+3. The camera opens with your text over it. Put the text beside the lens with **Hold to move**; pull any
+   corner to resize it.
 4. Start recording in the camera, then tap the text. It counts 3, 2, 1 and starts moving.
 5. Tap the text to stop. The buttons come back: speed, text size, back to the start, and ✕ to close.
 

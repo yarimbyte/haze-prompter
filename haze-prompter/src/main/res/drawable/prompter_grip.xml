@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top left corner of the window's edge, thick enough to be seen as something to pull; turned for the others. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:pathData="M2,28V18A16,16 0,0 1,18 2H28"
+        android:strokeWidth="4"
+        android:strokeColor="@color/prompter_ice"
+        android:strokeLineCap="round" />
+</vector>

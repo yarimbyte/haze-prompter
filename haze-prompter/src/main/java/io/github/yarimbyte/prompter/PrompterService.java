@@ -44,8 +44,8 @@ public final class PrompterService extends Service {
     private static final String CHANNEL = "prompter";
     private static final String ACTION_CLOSE = "io.github.yarimbyte.prompter.CLOSE";
     private static final int COUNTDOWN = 3;
-    private static final int MIN_WIDTH_DP = 280;
-    private static final int MIN_HEIGHT_DP = 170;
+    private static final int MIN_WIDTH_DP = 264;
+    private static final int MIN_HEIGHT_DP = 144;
 
     /** The script to show, handed over in the process: an intent would copy the text into the system. */
     private static Script next;
@@ -79,6 +79,8 @@ public final class PrompterService extends Service {
     private Point placedScreen;
     private ScriptView text;
     private View controls;
+    /** The four corners to pull, on the screen only while the script stands still. */
+    private View grips;
     private TextView countdown;
     private TextView speedLabel;
     private int speed;
@@ -148,6 +150,7 @@ public final class PrompterService extends Service {
     private void bind() {
         text = window.findViewById(R.id.prompter_text);
         controls = window.findViewById(R.id.prompter_controls);
+        grips = window.findViewById(R.id.prompter_grips);
         countdown = window.findViewById(R.id.prompter_countdown);
         speedLabel = window.findViewById(R.id.prompter_speed);
         controls.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> {
@@ -173,8 +176,11 @@ public final class PrompterService extends Service {
         window.findViewById(R.id.prompter_faster).setOnClickListener(v -> changeSpeed(ScrollPlan.SPEED_STEP));
         window.findViewById(R.id.prompter_smaller).setOnClickListener(v -> changeText(-ScrollPlan.TEXT_STEP));
         window.findViewById(R.id.prompter_larger).setOnClickListener(v -> changeText(ScrollPlan.TEXT_STEP));
-        drag(window.findViewById(R.id.prompter_move), false);
-        drag(window.findViewById(R.id.prompter_resize), true);
+        drag(window.findViewById(R.id.prompter_move), null);
+        drag(window.findViewById(R.id.prompter_top_left), WindowPlan.Corner.TOP_LEFT);
+        drag(window.findViewById(R.id.prompter_top_right), WindowPlan.Corner.TOP_RIGHT);
+        drag(window.findViewById(R.id.prompter_bottom_left), WindowPlan.Corner.BOTTOM_LEFT);
+        drag(window.findViewById(R.id.prompter_bottom_right), WindowPlan.Corner.BOTTOM_RIGHT);
     }
 
     private void play() {
@@ -182,6 +188,7 @@ public final class PrompterService extends Service {
         playing = true;
         window.setKeepScreenOn(true);
         controls.setVisibility(View.GONE);
+        grips.setVisibility(View.GONE);
         window.setBackground(null);
         text.covered(0);
         if (text.atStart()) {
@@ -211,6 +218,7 @@ public final class PrompterService extends Service {
         text.stop();
         countdown.setVisibility(View.GONE);
         controls.setVisibility(View.VISIBLE);
+        grips.setVisibility(View.VISIBLE);
         window.setBackgroundResource(R.drawable.prompter_window_edge);
         text.covered(controls.getHeight());
     }
@@ -232,9 +240,9 @@ public final class PrompterService extends Service {
         speedLabel.setText(getString(R.string.prompter_speed, speed, Prompter.length(this, script, speed)));
     }
 
-    /** Moves (or resizes) the window with the finger on {@code handle}; the place is kept when the finger lifts. */
+    /** Moves the window with the finger on {@code handle}, or pulls {@code corner}; the place is kept when the finger lifts. */
     @SuppressLint("ClickableViewAccessibility") // A handle is dragged; there is nothing to click.
-    private void drag(View handle, boolean resize) {
+    private void drag(View handle, WindowPlan.Corner corner) {
         handle.setOnTouchListener(new View.OnTouchListener() {
             private float fromX;
             private float fromY;
@@ -256,9 +264,7 @@ public final class PrompterService extends Service {
                         if (from == null) return true;
                         int dx = Math.round(event.getRawX() - fromX);
                         int dy = Math.round(event.getRawY() - fromY);
-                        put(fit(resize
-                            ? new WindowPlan.Box(from.x, from.y, from.width + dx, from.height + dy)
-                            : new WindowPlan.Box(from.x + dx, from.y + dy, from.width, from.height)));
+                        put(corner == null ? move(from, dx, dy) : pull(from, corner, dx, dy));
                         windows.updateViewLayout(window, params);
                         return true;
                     case MotionEvent.ACTION_UP:
@@ -286,9 +292,15 @@ public final class PrompterService extends Service {
         put(WindowPlan.box(place, hold, screen.x, screen.y, dp(MIN_WIDTH_DP), dp(MIN_HEIGHT_DP)));
     }
 
-    private WindowPlan.Box fit(WindowPlan.Box box) {
+    private WindowPlan.Box move(WindowPlan.Box from, int dx, int dy) {
         Point screen = screen();
-        return WindowPlan.fit(box, screen.x, screen.y, dp(MIN_WIDTH_DP), dp(MIN_HEIGHT_DP));
+        WindowPlan.Box to = new WindowPlan.Box(from.x + dx, from.y + dy, from.width, from.height);
+        return WindowPlan.fit(to, screen.x, screen.y, dp(MIN_WIDTH_DP), dp(MIN_HEIGHT_DP));
+    }
+
+    private WindowPlan.Box pull(WindowPlan.Box from, WindowPlan.Corner corner, int dx, int dy) {
+        Point screen = screen();
+        return WindowPlan.resize(from, corner, dx, dy, screen.x, screen.y, dp(MIN_WIDTH_DP), dp(MIN_HEIGHT_DP));
     }
 
     private void put(WindowPlan.Box box) {
